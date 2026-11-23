@@ -1,13 +1,13 @@
 import { CommandAbilities } from '@thingmate/abilities';
 import type { ZCLCommandFrame } from '@thingmate/zigbee';
 import { AsyncFunction } from '@xstd/async-function';
-import { Decoder } from '@xstd/codec';
+import { Decoder, Encoder } from '@xstd/codec';
 import type { ZnpDevice } from '../../../znp/device/znp-device.ts';
 import { type ZnpFrame, ZnpFrameType, ZnpSubsystem } from '../../../znp/frame/znp-frame.ts';
 import { bigintToLittleEndian, uintToLittleEndian } from '../../../znp/network/znp-network.ts';
-import { encodeZclCommandFrame } from '../../encode-zcl-command-frame/encode-zcl-command-frame.ts';
 import { observableFromListenerSource } from '../../observable-from-listener-source/observable-from-listener-source.ts';
 import { decodeZCLCommandFrame } from '../../zcl/command-frame/codec/decode-z-c-l-command-frame.ts';
+import { encodeZCLCommandFrame } from '../../zcl/command-frame/codec/encode-z-c-l-command-frame.ts';
 import type { ZCLCommandFrameFields } from '../../zcl/command-frame/z-c-l-command-frame-fields.ts';
 
 /** Default AF data request radius (hops). */
@@ -35,7 +35,9 @@ export class ZnpZigbeeCommandFrameBridge extends CommandAbilities<
       send: new AsyncFunction<readonly [ZCLCommandFrame], void>(
         async (_signal: AbortSignal, command: ZCLCommandFrame): Promise<void> => {
           await device.ensureStarted();
-          const encoded: Uint8Array = encodeZclCommandFrame(command, this.#nextSequence());
+          const encoder: Encoder = new Encoder();
+          encodeZCLCommandFrame(encoder, command, this.#nextSequence());
+          const encoded: Uint8Array = encoder.toUint8Array();
           const transId: number = device.nextTransId();
           // The data confirmation waiter is registered first: the
           // confirmation may arrive in the same read batch as the data
