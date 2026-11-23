@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { MockSerialPort } from '../../../test/mock-serial-port.ts';
 
-import { MockSerialPort, TestTools } from '../../../fabrique/test/tools.ts';
+import { TestTools } from '../../../fabrique/test/tools.ts';
 import {
   encodeZnpFrame,
   ZnpFrameType,

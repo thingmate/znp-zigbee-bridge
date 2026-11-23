@@ -1,11 +1,11 @@
+import { MockSerialPort } from './mock-serial-port.ts';
 import {
   encodeZnpFrame,
   ZnpFrameDecoder,
   ZnpFrameType,
   ZnpSubsystem,
   type ZnpFrame,
-} from '../../src/znp/frame/znp-frame.ts';
-import { MockSerialPort } from './tools.ts';
+} from '../src/znp/frame/znp-frame.ts';
 
 /**
  * In-memory ZNP device mock: implements the SYS non-volatile-memory commands

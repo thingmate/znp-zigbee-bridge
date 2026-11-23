@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { MockZnpDevice } from '../../../fabrique/test/mock-znp-device.ts';
+import { MockZnpDevice } from '../../../test/mock-znp-device.ts';
 import { ZnpConnection } from '../connection/znp-connection.ts';
 import {
   bigintToLittleEndian,
