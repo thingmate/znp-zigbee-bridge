@@ -45,22 +45,20 @@
     "fb:setup-github-repository": "fabrique setup-github-repository"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^1.0.1",
+    "@changesets/cli": "^3.0.3",
     "@types/node": "^26.6.6",
     "@types/w3c-web-serial": "^1.0.9",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "@vitest/coverage-istanbul": "^5.1.0",
-    "fabrique": "2.0.37",
+    "@vitest/coverage-istanbul": "^5.1.1",
+    "fabrique": "2.1.0",
     "prettier": "^3.10.1",
     "prettier-plugin-organize-imports": "^4.3.0",
     "typescript": "npm:typescript@~6.0.3",
     "vite": "^8.3.8",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.1"
   },
   "access": "public",
-  "fabrique": {
-    "version": "2.0.37",
-    "type": "lib"
-  },
   "dependencies": {
     "@thingmate/abilities": "^1.0.0",
     "@thingmate/node-web-serial": "^1.0.0",
@@ -70,5 +68,9 @@
     "@xstd/listener-resource": "^1.0.1",
     "@xstd/none": "^1.0.0",
     "@xstd/observable-async-function": "^1.0.0"
+  },
+  "fabrique": {
+    "version": "2.1.0",
+    "type": "lib"
   }
 }
