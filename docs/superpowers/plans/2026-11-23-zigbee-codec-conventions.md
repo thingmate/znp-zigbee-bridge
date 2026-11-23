@@ -31,6 +31,7 @@
 ### Task 0: Commit the design and plan documents
 
 **Files:**
+
 - Commit: `docs/superpowers/specs/2026-11-23-zigbee-codec-conventions-design.md`, `docs/superpowers/plans/2026-11-23-zigbee-codec-conventions.md`
 
 - [ ] **Step 1: Commit both documents**
@@ -43,6 +44,7 @@ git commit -m "docs: add the zigbee codec conventions design and plan"
 ### Task 1: Decode codec on `Decoder`
 
 **Files:**
+
 - Create: `src/zigbee/zcl/command-frame/z-c-l-command-frame-fields.ts`
 - Create: `src/zigbee/zcl/command-frame/codec/decode-z-c-l-command-frame.ts`
 - Test: `src/zigbee/zcl/command-frame/codec/decode-z-c-l-command-frame.test.ts`
@@ -51,6 +53,7 @@ git commit -m "docs: add the zigbee codec conventions design and plan"
 - Delete: `src/zigbee/decode-zcl-command-frame/decode-zcl-command-frame.ts` and `.test.ts`
 
 **Interfaces:**
+
 - Produces: `ZCLCommandFrameFields` — `{ readonly clusterSpecific: boolean; readonly direction: ZCLCommandFrameDirection; readonly sequence: number; readonly command: number; readonly payload: Uint8Array }` (`ZCLCommandFrameDirection` imported from `@thingmate/zigbee`).
 - Produces: `decodeZCLCommandFrame(decoder: Decoder): ZCLCommandFrameFields` — later tasks and the frame bridge call this.
 - Consumes: nothing new.
@@ -89,9 +92,7 @@ describe('decodeZCLCommandFrame', () => {
   });
 
   it('decodes a profile-wide client-to-server command without a payload', () => {
-    expect(
-      Decoder.decode(Uint8Array.from([0x10, 0x5a, 0x00]), decodeZCLCommandFrame),
-    ).toEqual({
+    expect(Decoder.decode(Uint8Array.from([0x10, 0x5a, 0x00]), decodeZCLCommandFrame)).toEqual({
       clusterSpecific: false,
       direction: 'client-to-server',
       sequence: 0x5a,
@@ -167,6 +168,7 @@ Expected: PASS (5 tests).
 - [ ] **Step 6: Rewire the frame bridge, delete the old codec**
 
 In `src/zigbee/abilities/frame/znp-zigbee-command-frame-bridge.ts`:
+
 - replace the `decodeZclCommandFrame` import with `import { Decoder } from '@xstd/codec';` and `import { decodeZCLCommandFrame } from '../../zcl/command-frame/codec/decode-z-c-l-command-frame.ts';` plus `import type { ZCLCommandFrameFields } from '../../zcl/command-frame/z-c-l-command-frame-fields.ts';`
 - in the `observe` body, replace the decode block with:
 
@@ -194,12 +196,14 @@ git commit -m "refactor(zigbee): decode the ZCL command frame through @xstd/code
 ### Task 2: Encode codec on `Encoder`
 
 **Files:**
+
 - Create: `src/zigbee/zcl/command-frame/codec/encode-z-c-l-command-frame.ts`
 - Test: `src/zigbee/zcl/command-frame/codec/encode-z-c-l-command-frame.test.ts`
 - Modify: `src/zigbee/abilities/frame/znp-zigbee-command-frame-bridge.ts` — encode call site
 - Delete: `src/zigbee/encode-zcl-command-frame/encode-zcl-command-frame.ts` and `.test.ts`
 
 **Interfaces:**
+
 - Consumes: nothing new (`ZCLCommandFrame` comes from `@thingmate/zigbee`; the bridge's `ZCLCommandFrameFields` import was settled in Task 1).
 - Produces: `encodeZCLCommandFrame(encoder: Encoder, frame: ZCLCommandFrame, sequence: number): void` — `ZCLCommandFrame` imported from `@thingmate/zigbee`.
 
@@ -323,6 +327,7 @@ Expected: PASS (9 tests: 5 decode + 4 encode).
 - [ ] **Step 5: Rewire the frame bridge, delete the old codec**
 
 In `src/zigbee/abilities/frame/znp-zigbee-command-frame-bridge.ts`:
+
 - replace the `encodeZclCommandFrame` import with `import { encodeZCLCommandFrame } from '../../zcl/command-frame/codec/encode-z-c-l-command-frame.ts';`
 - in the `send` body, replace the single encode line with:
 
@@ -349,10 +354,12 @@ git commit -m "refactor(zigbee): encode the ZCL command frame through @xstd/code
 ### Task 3: Coordinator to the bridge layer root
 
 **Files:**
+
 - Move: `src/zigbee/znp-zigbee-coordinator/znp-zigbee-coordinator.ts` → `src/zigbee/znp-zigbee-coordinator.ts` (same for `.test.ts`)
 - Modify: internal imports of both moved files; `probes/smoke.ts`, `probes/ping.ts`, `probes/config-write.ts`, `probes/monitor.ts`; `README.md:47`
 
 **Interfaces:**
+
 - Consumes: unchanged codec and ability modules.
 - Produces: the published import path `@thingmate/znp-zigbee-bridge/src/zigbee/znp-zigbee-coordinator.ts` (documented in the README).
 

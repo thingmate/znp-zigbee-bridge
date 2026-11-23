@@ -1,12 +1,14 @@
 import { CommandAbilities } from '@thingmate/abilities';
 import type { ZCLCommandFrame } from '@thingmate/zigbee';
 import { AsyncFunction } from '@xstd/async-function';
+import { Decoder } from '@xstd/codec';
 import type { ZnpDevice } from '../../../znp/device/znp-device.ts';
 import { type ZnpFrame, ZnpFrameType, ZnpSubsystem } from '../../../znp/frame/znp-frame.ts';
 import { bigintToLittleEndian, uintToLittleEndian } from '../../../znp/network/znp-network.ts';
-import { decodeZclCommandFrame } from '../../decode-zcl-command-frame/decode-zcl-command-frame.ts';
 import { encodeZclCommandFrame } from '../../encode-zcl-command-frame/encode-zcl-command-frame.ts';
 import { observableFromListenerSource } from '../../observable-from-listener-source/observable-from-listener-source.ts';
+import { decodeZCLCommandFrame } from '../../zcl/command-frame/codec/decode-z-c-l-command-frame.ts';
+import type { ZCLCommandFrameFields } from '../../zcl/command-frame/z-c-l-command-frame-fields.ts';
 
 /** Default AF data request radius (hops). */
 const DATA_REQUEST_RADIUS = 30 as const;
@@ -115,8 +117,9 @@ export class ZnpZigbeeCommandFrameBridge extends CommandAbilities<
                   (frame.payload[4] as number) | ((frame.payload[5] as number) << 8);
                 const sourceEndpoint: number = frame.payload[6] as number;
                 const dataLength: number = frame.payload[16] as number;
-                const fields: ReturnType<typeof decodeZclCommandFrame> = decodeZclCommandFrame(
+                const fields: ZCLCommandFrameFields = Decoder.decode(
                   frame.payload.subarray(17, 17 + dataLength),
+                  decodeZCLCommandFrame,
                 );
                 emit([
                   {

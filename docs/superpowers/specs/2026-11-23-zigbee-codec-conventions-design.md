@@ -79,7 +79,7 @@ src/zigbee/
 3. Move the coordinator to the layer root; update its internal imports and the
    four probes plus the README import path.
 4. Adapt the frame bridge call sites: `Decoder.decode(bytes,
-   decodeZCLCommandFrame)` on receive; `new Encoder()` +
+decodeZCLCommandFrame)` on receive; `new Encoder()` +
    `encodeZCLCommandFrame(encoder, command, sequence)` + `encoder.toUint8Array()`
    on send.
 
